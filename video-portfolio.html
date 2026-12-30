@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visual Horizer | Video Editing Portfolio</title>
+    <title>Visual Horizer | Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="Images/favicon/favicon.svg">
     <link rel="icon" type="image/png" sizes="96x96" href="Images/favicon/favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="Images/favicon/apple-touch-icon.png">
     <link rel="manifest" href="Images/favicon/site.webmanifest">
-    <meta name="description" content="200+ projects delivered, 20+ clients, 3+ countries reached. Explore our Video Editing Portfolio Showcase.">
-    <!-- Open Graph tags for social sharing -->
-    <meta property="og:title" content="Visual Horizer | Video Editing Portfolio">
-    <meta property="og:description" content="200+ projects delivered, 20+ clients, 3+ countries reached. Explore our Video Editing Portfolio Showcase.">
+    <meta name="description" content="Visual Horizer Portfolio — Short-Form, Long-Form, Podcast Video Editing, and AI Video Production showcases.">
+    <meta property="og:title" content="Visual Horizer | Portfolio">
+    <meta property="og:description" content="Visual Horizer Portfolio — Short-Form, Long-Form, Podcast Video Editing, and AI Video Production showcases.">
     <meta property="og:image" content="Images/favicon/web-app-manifest-512x512.png">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,17 +19,73 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .portfolio-header {
-            padding: 8rem 2rem 2.5rem 2rem;
+            padding: 8rem 2rem 2rem 2rem;
             text-align: center;
         }
 
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
+        .portfolio-sections {
             max-width: 1400px;
             margin: 0 auto 6rem;
             padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4.5rem;
+        }
+
+        .portfolio-category {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+
+        .category-header {
+            text-align: center;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid rgba(62, 107, 255, 0.25);
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 20px rgba(62, 107, 255, 0.35);
+        }
+
+        .subcategory-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .subcategory-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--color-300);
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            text-align: center;
+        }
+
+        .portfolio-grid-portrait {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 290px));
+            justify-content: center;
+            gap: 1.75rem;
+        }
+
+        .portfolio-grid-landscape {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .portfolio-grid-single {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .video-card {
@@ -38,9 +93,12 @@
             overflow: hidden;
             transition: all 0.4s ease;
             position: relative;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
+            display: block;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #050814;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
 
         .video-card::before {
@@ -49,10 +107,17 @@
 
         .video-container {
             position: relative;
-            padding-bottom: 56.25%; /* 16:9 Landscape Ratio */
-            height: 0;
+            width: 100%;
             overflow: hidden;
-            background: #000;
+            background: #050814;
+        }
+
+        .video-container-portrait {
+            aspect-ratio: 9 / 16;
+        }
+
+        .video-container-landscape {
+            aspect-ratio: 16 / 9;
         }
 
         .video-container iframe {
@@ -62,30 +127,12 @@
             width: 100%;
             height: 100%;
             border: none;
-        }
-
-        .video-info {
-            padding: 1.5rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .video-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #fff;
-        }
-
-        .video-desc {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
+            display: block;
         }
 
         .btn-back-wrap {
             position: fixed;
-            top: 75px; 
+            top: 75px;
             left: 4rem;
             z-index: 101;
             margin: 0;
@@ -102,10 +149,41 @@
                 margin-top: 2rem;
             }
 
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-                padding: 0 1.5rem;
+            .portfolio-sections {
+                padding: 0 0.75rem;
+                gap: 3.25rem;
+                margin-bottom: 4rem;
+            }
+
+            .portfolio-category {
                 gap: 1.5rem;
+            }
+
+            .category-title {
+                font-size: 1.45rem;
+            }
+
+            .subcategory-title {
+                font-size: 0.85rem;
+                letter-spacing: 1.4px;
+            }
+
+            .portfolio-grid-portrait {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 520px;
+                margin: 0 auto;
+                width: 100%;
+                gap: 0.75rem;
+            }
+
+            .portfolio-grid-landscape {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 0 0.25rem;
+                gap: 1.25rem;
+            }
+
+            .video-card {
+                border-radius: 14px;
             }
 
             .btn-back-wrap {
@@ -133,7 +211,7 @@
 </head>
 <body>
     <div id="glow-bg"></div>
-    
+
     <!-- Global Animated Background -->
     <div class="global-bg-container">
         <canvas id="hero-canvas"></canvas>
@@ -141,13 +219,22 @@
     </div>
 
     <header class="navbar">
-        <a href="/" class="logo">
+        <a href="index.html" class="logo">
             <img src="Images/51-515959_transparent-background-red-x-png.png" alt="Visual Horizer Logo">
         </a>
         <nav>
-            <a href="/">Home</a>
-            <a href="/">Services</a>
-            <a href="/">Portfolio</a>
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <div class="nav-item dropdown">
+                <a href="index.html#services" class="dropdown-trigger">Portfolio</a>
+                <div class="dropdown-content">
+                    <a href="graphic-portfolio.html">Graphic Design</a>
+                    <a href="video-portfolio.html">Video Editing</a>
+                    <a href="motion-portfolio.html">Motion Graphics</a>
+                </div>
+            </div>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="index.html#about">About</a>
         </nav>
         <div class="nav-right">
             <button class="nav-contact">Contact Us</button>
@@ -159,99 +246,152 @@
         </div>
     </header>
 
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay">
+        <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+        <div class="mobile-nav-links">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="index.html#services" class="mobile-link">Services</a>
+            <a href="video-portfolio.html" class="mobile-link">Portfolio</a>
+            <a href="index.html#pricing" class="mobile-link">Pricing</a>
+            <a href="index.html#about" class="mobile-link">About</a>
+        </div>
+    </div>
+
     <main id="main-content">
         <section class="portfolio-header">
-            <h1 class="section-title" style="font-size: 5.5rem; font-family: 'Psilograph', sans-serif; text-transform: uppercase;">VIDEO EDITING PORTFOLIO</h1>
+            <h1 class="section-title" style="font-size: 5.2rem; font-family: 'Psilograph', sans-serif; text-transform: uppercase;">PORTFOLIO</h1>
             <div class="btn-back-wrap">
-                <a href="/" class="btn btn-back" style="text-decoration: none; display: inline-block;">&larr; <span>Back to Home</span></a>
+                <a href="index.html" class="btn btn-back" style="text-decoration: none; display: inline-block;">&larr; <span>Back to Home</span></a>
             </div>
-            
-            <!-- Category Filter Pills -->
         </section>
 
-        <section class="portfolio-grid" id="video-portfolio-grid">
+        <div class="portfolio-sections">
+            <!-- Short-Form Video Editing -->
+            <section class="portfolio-category">
+                <div class="category-header">
+                    <h2 class="category-title">Short-Form Video Editing</h2>
+                </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1198926764" title="Video Editing Showcase - I" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Video Editing Showcase - I</h3>
-                    <p class="video-desc">A clean, high-impact video edit highlighting narrative assembly, dynamic vertical framing (9:16), and engaging kinetic captions.</p>
-                </div>
-            </div>
+                <div class="subcategory-block">
+                    <h3 class="subcategory-title">Standard</h3>
+                    <div class="portfolio-grid-portrait">
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1258679771" title="Short-Form Standard Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1198927261" title="Video Editing Showcase - II" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Video Editing Showcase - II</h3>
-                    <p class="video-desc">A dynamic showcase featuring vertical formatting (9:16), animated text captions, and clean pacing edits.</p>
-                </div>
-            </div>
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1258678210" title="Short-Form Standard Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1198927735" title="Video Editing Showcase - III" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Video Editing Showcase - III</h3>
-                    <p class="video-desc">A clean horizontal edit featuring simple titles, smooth pacing, and balanced layout assembly.</p>
-                </div>
-            </div>
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1180025696" title="Short-Form Standard Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1198924566" title="Video Editing Showcase - IV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1258680233" title="Short-Form Standard Video 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="video-info">
-                    <h3 class="video-title">Video Editing Showcase - IV</h3>
-                    <p class="video-desc">A retention-focused video edit showing clean narration flow, sound design elements, and seamless pacing adjustments.</p>
-                </div>
-            </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1198925190" title="Video Editing Showcase - V" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Video Editing Showcase - V</h3>
-                    <p class="video-desc">An engaging edit featuring clean transitions, typography animations, and precise audio leveling.</p>
-                </div>
-            </div>
+                <div class="subcategory-block">
+                    <h3 class="subcategory-title">Premium</h3>
+                    <div class="portfolio-grid-portrait">
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1198925190" title="Short-Form Premium Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1180024954" title="Video Editing Showcase - VI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Video Editing Showcase - VI</h3>
-                    <p class="video-desc">A professional video compilation demonstrating advanced multi-cam sequencing, sound dynamic effects, and structured pacing.</p>
-                </div>
-            </div>
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1258676864" title="Short-Form Premium Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1179795479" title="Cinematic Automotive Edit" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3 class="video-title">Cinematic Automotive Edit</h3>
-                    <p class="video-desc">A moody, fast-paced automotive edit highlighting cinematic color grading, raw mechanical sound design, and custom motion overlays.</p>
-                </div>
-            </div>
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1258676683" title="Short-Form Premium Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
 
-            <div class="video-card glass">
-                <div class="video-container">
-                    <iframe src="https://player.vimeo.com/video/1180028027" title="AI Product Explainer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <div class="video-card glass">
+                            <div class="video-container video-container-portrait">
+                                <iframe src="https://player.vimeo.com/video/1258676826" title="Short-Form Premium Video 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="video-info">
-                    <h3 class="video-title">AI Product Explainer</h3>
-                    <p class="video-desc">This edit effectively blends narrative problem-solving with sleek motion graphics, photorealistic AI B-roll, and UI overlays.</p>
-                </div>
-            </div>
+            </section>
 
-        </section>
+            <!-- Long-Form Video Editing -->
+            <section class="portfolio-category">
+                <div class="category-header">
+                    <h2 class="category-title">Long-Form Video Editing</h2>
+                </div>
+
+                <div class="subcategory-block">
+                    <h3 class="subcategory-title">Premium</h3>
+                    <div class="portfolio-grid-landscape">
+                        <div class="video-card glass">
+                            <div class="video-container video-container-landscape">
+                                <iframe src="https://drive.google.com/file/d/10PkOPprfdwrKL1v-GRDVoeWO99_TlUd2/preview" title="Long-Form Premium Video 1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <div class="video-card glass">
+                            <div class="video-container video-container-landscape">
+                                <iframe src="https://drive.google.com/file/d/1uF87mCT0ZczDgxhTnIcNe8Pmu0IL_5zJ/preview" title="Long-Form Premium Video 2" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Podcast Video Editing -->
+            <section class="portfolio-category">
+                <div class="category-header">
+                    <h2 class="category-title">Podcast Video Editing</h2>
+                </div>
+
+                <div class="portfolio-grid-landscape">
+                    <div class="video-card glass">
+                        <div class="video-container video-container-landscape">
+                            <iframe src="https://drive.google.com/file/d/1tkQGyR9acM1Z6A4_QDicr8he7YSEAdQ5/preview" title="Podcast Video 1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-card glass">
+                        <div class="video-container video-container-landscape">
+                            <iframe src="https://drive.google.com/file/d/1Ac9YVpogCzO9LOvkNWVwzU4JcaGDIRkn/preview" title="Podcast Video 2" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Explainer Ads -->
+            <section class="portfolio-category">
+                <div class="category-header">
+                    <h2 class="category-title">AI Explainer Ads</h2>
+                </div>
+
+                <div class="portfolio-grid-landscape portfolio-grid-single">
+                    <div class="video-card glass">
+                        <div class="video-container video-container-landscape">
+                            <iframe src="https://player.vimeo.com/video/1180028027" title="AI Explainer Ad Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <script src="script.js"></script>
