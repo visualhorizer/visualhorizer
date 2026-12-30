@@ -46,23 +46,35 @@
             font-weight: 600;
             letter-spacing: 0.5px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition:
+                transform var(--dur-micro) var(--ease-spring-snappy),
+                background-color var(--dur-micro) var(--ease-spring),
+                border-color var(--dur-micro) var(--ease-spring),
+                box-shadow var(--dur-micro) var(--ease-spring),
+                color var(--dur-micro) var(--ease-spring);
             white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .category-tab:hover {
             background: rgba(19, 52, 255, 0.2);
             border-color: var(--color-400);
             color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 0 18px rgba(62, 107, 255, 0.35);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 22px rgba(62, 107, 255, 0.38);
+        }
+
+        .category-tab:active {
+            transform: translateY(0) scale(0.95);
+            transition-duration: var(--dur-press);
+            transition-timing-function: var(--ease-press);
         }
 
         .category-tab.active {
             background: var(--color-500);
             border-color: var(--color-500);
             color: #fff;
-            box-shadow: 0 0 22px rgba(19, 52, 255, 0.65);
+            box-shadow: 0 6px 24px rgba(19, 52, 255, 0.62);
         }
 
         .sub-tabs {
@@ -85,12 +97,25 @@
             text-transform: uppercase;
             letter-spacing: 1.2px;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition:
+                transform var(--dur-micro) var(--ease-spring-snappy),
+                background-color var(--dur-micro) var(--ease-spring),
+                border-color var(--dur-micro) var(--ease-spring),
+                box-shadow var(--dur-micro) var(--ease-spring),
+                color var(--dur-micro) var(--ease-spring);
+            -webkit-tap-highlight-color: transparent;
         }
 
         .sub-tab:hover {
             border-color: var(--color-400);
             color: #fff;
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .sub-tab:active {
+            transform: translateY(0) scale(0.95);
+            transition-duration: var(--dur-press);
+            transition-timing-function: var(--ease-press);
         }
 
         .sub-tab.active {
@@ -114,16 +139,17 @@
 
         .tab-panel.active {
             display: block;
+            animation: panelFadeIn 0.48s var(--ease-spring-soft) both;
         }
 
         @keyframes panelFadeIn {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(14px) scale(0.985);
             }
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
 
