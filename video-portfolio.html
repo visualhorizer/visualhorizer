@@ -29,41 +29,42 @@
             padding: 0 2rem;
             display: flex;
             flex-direction: column;
-            gap: 4.5rem;
+            gap: 5.5rem;
         }
 
         .portfolio-category {
             display: flex;
             flex-direction: column;
-            gap: 2.25rem;
+            gap: 2.75rem;
         }
 
         .category-header {
             text-align: center;
-            padding-bottom: 0.85rem;
-            border-bottom: 1px solid rgba(62, 107, 255, 0.25);
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid rgba(62, 107, 255, 0.3);
         }
 
         .category-title {
-            font-size: 2rem;
+            font-size: clamp(2.2rem, 3.2vw, 3rem);
             font-weight: 700;
             color: #fff;
-            letter-spacing: 0.4px;
-            text-shadow: 0 0 20px rgba(62, 107, 255, 0.35);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+            text-shadow: 0 0 24px rgba(62, 107, 255, 0.35);
         }
 
         .subcategory-block {
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1.5rem;
         }
 
         .subcategory-title {
-            font-size: 1.05rem;
+            font-size: clamp(1.35rem, 1.8vw, 1.75rem);
             font-weight: 600;
-            color: var(--color-300);
+            color: var(--color-200);
             text-transform: uppercase;
-            letter-spacing: 1.6px;
+            letter-spacing: 2.2px;
             text-align: center;
         }
 
