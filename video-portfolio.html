@@ -8,14 +8,14 @@
     <link rel="icon" type="image/png" sizes="96x96" href="Images/favicon/favicon-96x96.png">
     <link rel="apple-touch-icon" sizes="180x180" href="Images/favicon/apple-touch-icon.png">
     <link rel="manifest" href="Images/favicon/site.webmanifest">
-    <meta name="description" content="Visual Horizer Portfolio — Short-Form, Long-Form, Podcast Video Editing, and AI Video Production showcases.">
+    <meta name="description" content="Visual Horizer Portfolio — Short-Form, Long-Form, Podcast Video Editing, AI Explainer Ads, and Motion Graphics.">
     <meta property="og:title" content="Visual Horizer | Portfolio">
-    <meta property="og:description" content="Visual Horizer Portfolio — Short-Form, Long-Form, Podcast Video Editing, and AI Video Production showcases.">
+    <meta property="og:description" content="Visual Horizer Portfolio — Short-Form, Long-Form, Podcast Video Editing, AI Explainer Ads, and Motion Graphics.">
     <meta property="og:image" content="Images/favicon/web-app-manifest-512x512.png">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
         .portfolio-header {
@@ -23,40 +23,121 @@
             text-align: center;
         }
 
-        .portfolio-sections {
-            max-width: 1400px;
-            margin: 0 auto 6rem;
-            padding: 0 2rem;
+        .category-tabs {
             display: flex;
-            flex-direction: column;
-            gap: 5.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: 1100px;
+            margin: 0.5rem auto 0;
+            padding: 0 1rem;
         }
 
-        .portfolio-category {
-            display: flex;
-            flex-direction: column;
-            gap: 2.75rem;
+        .category-tab {
+            padding: 0.7rem 1.45rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(62, 107, 255, 0.35);
+            color: var(--color-200);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
         }
 
-        .category-header {
-            text-align: center;
-            padding-bottom: 1.1rem;
-            border-bottom: 1px solid rgba(62, 107, 255, 0.3);
-        }
-
-        .category-title {
-            font-size: clamp(2.2rem, 3.2vw, 3rem);
-            font-weight: 700;
+        .category-tab:hover {
+            background: rgba(19, 52, 255, 0.2);
+            border-color: var(--color-400);
             color: #fff;
-            letter-spacing: -0.01em;
-            line-height: 1.2;
-            text-shadow: 0 0 24px rgba(62, 107, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(62, 107, 255, 0.35);
+        }
+
+        .category-tab.active {
+            background: var(--color-500);
+            border-color: var(--color-500);
+            color: #fff;
+            box-shadow: 0 0 22px rgba(19, 52, 255, 0.65);
+        }
+
+        .sub-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 2.25rem;
+            flex-wrap: wrap;
+        }
+
+        .sub-tab {
+            padding: 0.45rem 1.25rem;
+            border-radius: 50px;
+            background: rgba(10, 22, 54, 0.55);
+            border: 1px solid rgba(116, 164, 255, 0.28);
+            color: var(--color-200);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .sub-tab:hover {
+            border-color: var(--color-400);
+            color: #fff;
+        }
+
+        .sub-tab.active {
+            background: rgba(19, 52, 255, 0.32);
+            border-color: var(--color-400);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(62, 107, 255, 0.4);
+        }
+
+        .portfolio-stage {
+            max-width: 1400px;
+            margin: 1.5rem auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: panelFadeIn 0.35s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .subcategory-block {
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .subcategory-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .subcategory-block.hidden-sub {
+            display: none;
         }
 
         .subcategory-title {
@@ -83,7 +164,7 @@
         }
 
         .portfolio-grid-single {
-            max-width: 720px;
+            max-width: 780px;
             width: 100%;
             margin: 0 auto;
             grid-template-columns: minmax(0, 1fr);
@@ -141,7 +222,7 @@
 
         @media (max-width: 768px) {
             .portfolio-header {
-                padding: 6rem 1rem 1.5rem;
+                padding: 6rem 1rem 1.25rem;
             }
 
             .portfolio-header h1 {
@@ -150,23 +231,41 @@
                 margin-top: 2rem;
             }
 
-            .portfolio-sections {
+            .category-tabs {
+                gap: 0.5rem;
+                margin-top: 0.25rem;
+                padding: 0 0.25rem;
+            }
+
+            .category-tab {
+                padding: 0.5rem 0.95rem;
+                font-size: 0.72rem;
+                letter-spacing: 0.3px;
+            }
+
+            .sub-tabs {
+                gap: 0.45rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .sub-tab {
+                padding: 0.38rem 0.9rem;
+                font-size: 0.68rem;
+            }
+
+            .portfolio-stage {
                 padding: 0 0.75rem;
-                gap: 3.25rem;
-                margin-bottom: 4rem;
+                margin: 1rem auto 4rem;
             }
 
-            .portfolio-category {
-                gap: 1.5rem;
-            }
-
-            .category-title {
-                font-size: 1.45rem;
+            .subcategory-block {
+                gap: 1rem;
+                margin-bottom: 2.5rem;
             }
 
             .subcategory-title {
-                font-size: 0.85rem;
-                letter-spacing: 1.4px;
+                font-size: 0.9rem;
+                letter-spacing: 1.5px;
             }
 
             .portfolio-grid-portrait {
@@ -265,17 +364,28 @@
             <div class="btn-back-wrap">
                 <a href="index.html" class="btn btn-back" style="text-decoration: none; display: inline-block;">&larr; <span>Back to Home</span></a>
             </div>
+
+            <!-- Category Selector Buttons -->
+            <div class="category-tabs" role="tablist" aria-label="Portfolio categories">
+                <button type="button" class="category-tab active" data-tab="short-form" role="tab" aria-selected="true">Short-Form Video Editing</button>
+                <button type="button" class="category-tab" data-tab="long-form" role="tab" aria-selected="false">Long-Form Video Editing</button>
+                <button type="button" class="category-tab" data-tab="podcast" role="tab" aria-selected="false">Podcast Video Editing</button>
+                <button type="button" class="category-tab" data-tab="ai-explainer" role="tab" aria-selected="false">AI Explainer Ads</button>
+                <button type="button" class="category-tab" data-tab="motion-graphics" role="tab" aria-selected="false">Motion Graphics</button>
+            </div>
         </section>
 
-        <div class="portfolio-sections">
+        <div class="portfolio-stage">
             <!-- Short-Form Video Editing -->
-            <section class="portfolio-category">
-                <div class="category-header">
-                    <h2 class="category-title">Short-Form Video Editing</h2>
+            <section class="tab-panel active" id="panel-short-form" role="tabpanel">
+                <div class="sub-tabs" aria-label="Short-form tier filter">
+                    <button type="button" class="sub-tab active" data-sub="all">All</button>
+                    <button type="button" class="sub-tab" data-sub="standard">Standard</button>
+                    <button type="button" class="sub-tab" data-sub="premium">Premium</button>
                 </div>
 
-                <div class="subcategory-block">
-                    <h3 class="subcategory-title">Standard</h3>
+                <div class="subcategory-block" data-sub-group="standard">
+                    <h2 class="subcategory-title">Standard</h2>
                     <div class="portfolio-grid-portrait">
                         <div class="video-card glass">
                             <div class="video-container video-container-portrait">
@@ -303,8 +413,8 @@
                     </div>
                 </div>
 
-                <div class="subcategory-block">
-                    <h3 class="subcategory-title">Premium</h3>
+                <div class="subcategory-block" data-sub-group="premium">
+                    <h2 class="subcategory-title">Premium</h2>
                     <div class="portfolio-grid-portrait">
                         <div class="video-card glass">
                             <div class="video-container video-container-portrait">
@@ -334,23 +444,19 @@
             </section>
 
             <!-- Long-Form Video Editing -->
-            <section class="portfolio-category">
-                <div class="category-header">
-                    <h2 class="category-title">Long-Form Video Editing</h2>
-                </div>
-
+            <section class="tab-panel" id="panel-long-form" role="tabpanel">
                 <div class="subcategory-block">
-                    <h3 class="subcategory-title">Premium</h3>
+                    <h2 class="subcategory-title">Premium</h2>
                     <div class="portfolio-grid-landscape">
                         <div class="video-card glass">
                             <div class="video-container video-container-landscape">
-                                <iframe src="https://drive.google.com/file/d/10PkOPprfdwrKL1v-GRDVoeWO99_TlUd2/preview" title="Long-Form Premium Video 1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                                <iframe data-src="https://drive.google.com/file/d/10PkOPprfdwrKL1v-GRDVoeWO99_TlUd2/preview" title="Long-Form Premium Video 1" allow="autoplay; fullscreen" allowfullscreen></iframe>
                             </div>
                         </div>
 
                         <div class="video-card glass">
                             <div class="video-container video-container-landscape">
-                                <iframe src="https://drive.google.com/file/d/1uF87mCT0ZczDgxhTnIcNe8Pmu0IL_5zJ/preview" title="Long-Form Premium Video 2" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                                <iframe data-src="https://drive.google.com/file/d/1uF87mCT0ZczDgxhTnIcNe8Pmu0IL_5zJ/preview" title="Long-Form Premium Video 2" allow="autoplay; fullscreen" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
@@ -358,36 +464,45 @@
             </section>
 
             <!-- Podcast Video Editing -->
-            <section class="portfolio-category">
-                <div class="category-header">
-                    <h2 class="category-title">Podcast Video Editing</h2>
-                </div>
-
+            <section class="tab-panel" id="panel-podcast" role="tabpanel">
                 <div class="portfolio-grid-landscape">
                     <div class="video-card glass">
                         <div class="video-container video-container-landscape">
-                            <iframe src="https://drive.google.com/file/d/1tkQGyR9acM1Z6A4_QDicr8he7YSEAdQ5/preview" title="Podcast Video 1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                            <iframe data-src="https://drive.google.com/file/d/1tkQGyR9acM1Z6A4_QDicr8he7YSEAdQ5/preview" title="Podcast Video 1" allow="autoplay; fullscreen" allowfullscreen></iframe>
                         </div>
                     </div>
 
                     <div class="video-card glass">
                         <div class="video-container video-container-landscape">
-                            <iframe src="https://drive.google.com/file/d/1Ac9YVpogCzO9LOvkNWVwzU4JcaGDIRkn/preview" title="Podcast Video 2" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                            <iframe data-src="https://drive.google.com/file/d/1Ac9YVpogCzO9LOvkNWVwzU4JcaGDIRkn/preview" title="Podcast Video 2" allow="autoplay; fullscreen" allowfullscreen></iframe>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- AI Explainer Ads -->
-            <section class="portfolio-category">
-                <div class="category-header">
-                    <h2 class="category-title">AI Explainer Ads</h2>
-                </div>
-
+            <section class="tab-panel" id="panel-ai-explainer" role="tabpanel">
                 <div class="portfolio-grid-landscape portfolio-grid-single">
                     <div class="video-card glass">
                         <div class="video-container video-container-landscape">
-                            <iframe src="https://player.vimeo.com/video/1180028027" title="AI Explainer Ad Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            <iframe data-src="https://player.vimeo.com/video/1180028027" title="AI Explainer Ad Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Motion Graphics -->
+            <section class="tab-panel" id="panel-motion-graphics" role="tabpanel">
+                <div class="portfolio-grid-landscape">
+                    <div class="video-card glass">
+                        <div class="video-container video-container-landscape">
+                            <iframe data-src="https://player.vimeo.com/video/1180030449" title="Motion Graphics Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-card glass">
+                        <div class="video-container video-container-landscape">
+                            <iframe data-src="https://player.vimeo.com/video/1180030398" title="Motion Graphics Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
                     </div>
                 </div>
@@ -396,5 +511,63 @@
     </main>
 
     <script src="script.js"></script>
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('.category-tab');
+            const panels = document.querySelectorAll('.tab-panel');
+            const subTabs = document.querySelectorAll('.sub-tab');
+            const subGroups = document.querySelectorAll('[data-sub-group]');
+
+            function hydratePanelIframes(panel) {
+                panel.querySelectorAll('iframe[data-src]').forEach(frame => {
+                    if (!frame.getAttribute('src')) {
+                        frame.setAttribute('src', frame.getAttribute('data-src'));
+                    }
+                });
+            }
+
+            function activateTab(tabName) {
+                const targetPanel = document.getElementById('panel-' + tabName);
+                if (!targetPanel) return;
+
+                tabs.forEach(tab => {
+                    const isActive = tab.dataset.tab === tabName;
+                    tab.classList.toggle('active', isActive);
+                    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+
+                panels.forEach(panel => {
+                    panel.classList.toggle('active', panel === targetPanel);
+                });
+
+                hydratePanelIframes(targetPanel);
+
+                if (history.replaceState) {
+                    history.replaceState(null, '', '#' + tabName);
+                }
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+            });
+
+            subTabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selected = btn.dataset.sub;
+                    subTabs.forEach(b => b.classList.toggle('active', b === btn));
+                    subGroups.forEach(group => {
+                        const show = selected === 'all' || group.dataset.subGroup === selected;
+                        group.classList.toggle('hidden-sub', !show);
+                    });
+                });
+            });
+
+            // Open matching category if URL hash is provided
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash && document.getElementById('panel-' + initialHash)) {
+                activateTab(initialHash);
+            }
+        })();
+    </script>
 </body>
 </html>
