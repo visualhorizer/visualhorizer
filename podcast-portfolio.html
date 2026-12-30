@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Horizer | Podcast Video Editing Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="Images/favicon/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="Images/favicon/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Images/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="Images/favicon/site.webmanifest">
+    <meta name="description" content="Podcast Video Editing Portfolio - 3-camera sync, dialogue cleanup, LUFS-compliant audio mastering, cold open teasers, and studio color grading.">
+    <meta property="og:title" content="Visual Horizer | Podcast Video Editing Portfolio">
+    <meta property="og:description" content="Podcast Video Editing Portfolio - 3-camera sync, dialogue cleanup, LUFS-compliant audio mastering, cold open teasers, and studio color grading.">
+    <meta property="og:image" content="Images/favicon/web-app-manifest-512x512.png">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .portfolio-header {
+            padding: 8rem 2rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .portfolio-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: -0.75rem auto 1.5rem;
+            line-height: 1.6;
+        }
+
+        .portfolio-cta {
+            display: inline-block;
+            margin: 0 auto;
+            padding: 0.65rem 1.8rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .video-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card::before {
+            display: none !important;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(19, 52, 255, 0.14), rgba(0, 1, 20, 0.92));
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .video-placeholder span {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--color-300);
+        }
+
+        .folder-icon {
+            width: 52px;
+            height: 52px;
+            color: var(--color-400);
+            margin-bottom: 0.25rem;
+            filter: drop-shadow(0 0 16px rgba(62, 107, 255, 0.45));
+        }
+
+        .folder-cta {
+            margin-top: 0.5rem;
+            padding: 0.52rem 1.4rem;
+            display: inline-block;
+        }
+
+        .video-info {
+            padding: 1.25rem 1.5rem;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0;
+            color: #fff;
+        }
+
+        .video-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-back-wrap {
+            position: fixed;
+            top: 75px;
+            left: 4rem;
+            z-index: 101;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-header {
+                padding: 6rem 1.5rem 1.5rem;
+            }
+
+            .portfolio-header h1 {
+                font-size: 2.8rem !important;
+                line-height: 1.1;
+                margin-top: 2rem;
+            }
+
+            .portfolio-subtitle {
+                font-size: 0.9rem;
+                margin-top: 0;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1.5rem;
+                gap: 1.5rem;
+            }
+
+            .btn-back-wrap {
+                top: 55px;
+                left: 1.5rem;
+            }
+
+            .btn-back span {
+                display: none;
+            }
+
+            .btn-back {
+                padding: 0.5rem !important;
+                font-size: 1.2rem !important;
+                background: rgba(255, 255, 255, 0.05) !important;
+                border-radius: 50% !important;
+                width: 36px;
+                height: 36px;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="glow-bg"></div>
+
+    <!-- Global Animated Background -->
+    <div class="global-bg-container">
+        <canvas id="hero-canvas"></canvas>
+        <div class="global-bg-overlay"></div>
+    </div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="Images/51-515959_transparent-background-red-x-png.png" alt="Visual Horizer Logo">
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <div class="nav-item dropdown">
+                <a href="index.html#services" class="dropdown-trigger">Portfolio</a>
+                <div class="dropdown-content">
+                    <a href="graphic-portfolio.html">Graphic Design</a>
+                    <a href="video-portfolio.html">Video Editing</a>
+                    <a href="motion-portfolio.html">Motion Graphics</a>
+                </div>
+            </div>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="index.html#about">About</a>
+        </nav>
+        <div class="nav-right">
+            <button class="nav-contact">Contact Us</button>
+            <button class="menu-btn" id="menu-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay">
+        <button class="close-menu-btn" id="close-menu-btn">&times;</button>
+        <div class="mobile-nav-links">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="index.html#services" class="mobile-link">Services</a>
+            <a href="video-portfolio.html" class="mobile-link">Portfolio</a>
+            <a href="index.html#pricing" class="mobile-link">Pricing</a>
+            <a href="index.html#about" class="mobile-link">About</a>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <section class="portfolio-header">
+            <h1 class="section-title" style="font-size: 4.8rem; font-family: 'Psilograph', sans-serif; text-transform: uppercase;">PODCAST EDITING</h1>
+            <p class="portfolio-subtitle">Podcast Video Editing (30 min raw footage &middot; ₹5,999) &mdash; 3-camera sync with dynamic switching, dialogue cleanup, LUFS-compliant audio mastering, cold open teasers, and studio-grade color grading.</p>
+            <a href="https://wa.me/919048856350?text=Hi%2C%20I'd%20like%20to%20order%20Podcast%20Video%20Editing%20(%E2%82%B95%2C999)" target="_blank" class="plan-cta-btn btn portfolio-cta">Get Started</a>
+            <div class="btn-back-wrap">
+                <a href="index.html#pricing" class="btn btn-back" style="text-decoration: none; display: inline-block;">&larr; <span>Back to Pricing</span></a>
+            </div>
+        </section>
+
+        <section class="portfolio-grid">
+            <div class="video-card glass">
+                <div class="video-container">
+                    <iframe src="https://drive.google.com/file/d/1tkQGyR9acM1Z6A4_QDicr8he7YSEAdQ5/preview" title="Podcast Editing Showcase - I" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="video-card glass">
+                <div class="video-container">
+                    <iframe src="https://drive.google.com/file/d/1Ac9YVpogCzO9LOvkNWVwzU4JcaGDIRkn/preview" title="Podcast Editing Showcase - II" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

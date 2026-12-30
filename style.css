@@ -1182,6 +1182,19 @@ body::after {
     color: #fff;
 }
 
+.plan-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: stretch;
+}
+
+.plan-cta-group .plan-cta-btn {
+    flex: 1 1 145px;
+    padding: 0.52rem 0.75rem;
+    white-space: nowrap;
+}
+
 /* Podcast Specific Layout */
 .podcast-features-grid {
     display: grid;
@@ -1315,6 +1328,14 @@ body::after {
     }
     .accordion-title-wrap {
         gap: 0.6rem;
+    }
+    .plan-cta-group {
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+    .plan-cta-group .plan-cta-btn {
+        flex: none;
+        width: 100%;
     }
 }
 
